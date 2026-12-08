@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redirecting to Amazon — I Script Monsters for a Living (Vol. 1) — YouTube</title>
+  <meta http-equiv="refresh" content="1;url=https://www.amazon.com/dp/B0HTRTVX96">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0d0f14;
+      color: #e6e8ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      max-width: 460px;
+      background: #161922;
+      border: 1px solid #2a2f3d;
+      border-radius: 10px;
+      padding: 28px 24px;
+    }
+    a { color: #7cc4fa; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .muted { color: #9aa3b2; font-size: 0.9rem; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p>Opening <strong>I Script Monsters for a Living (Vol. 1) — YouTube</strong> on Amazon...</p>
+    <p class="muted">If you are not redirected automatically, <a id="fallback" href="https://www.amazon.com/dp/B0HTRTVX96">click here to continue</a>.</p>
+  </div>
+  <script>
+    (function () {
+      var targetUrl = "https://www.amazon.com/dp/B0HTRTVX96";
+      var counterUrl = "https://abacus.jasoncameron.dev/hit/cinderport-go/yt";
+      try {
+        fetch(counterUrl, { method: "GET", mode: "cors", keepalive: true }).catch(function () {});
+      } catch (e) {}
+      setTimeout(function () {
+        window.location.replace(targetUrl);
+      }, 350);
+    })();
+  </script>
+</body>
+</html>
