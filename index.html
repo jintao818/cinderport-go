@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nightshift Serials — Cinderport Noir</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0d0f14;
+      color: #e6e8ec;
+      max-width: 720px;
+      margin: 48px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 0.4rem; }
+    .sub { color: #9aa3b2; margin-bottom: 2rem; }
+    .box {
+      background: #161922;
+      border: 1px solid #2a2f3d;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    a { color: #7cc4fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul { padding-left: 20px; }
+    code {
+      background: #0d0f14;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat-item {
+      background: #0d0f14;
+      border: 1px solid #2a2f3d;
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .stat-label { color: #9aa3b2; font-size: 0.85rem; }
+    .stat-val { font-size: 1.25rem; font-weight: 700; color: #7cc4fa; }
+  </style>
+</head>
+<body>
+  <h1>I Script Monsters for a Living</h1>
+  <p class="sub">Book 1 of the Cinderport Noir Progression Series &middot; Available on Amazon Kindle &amp; Kindle Unlimited</p>
+
+  <div class="box">
+    <h2>Direct Amazon Links</h2>
+    <ul>
+      <li><strong>Volume 1 (Kindle &amp; KU):</strong> <a href="https://www.amazon.com/dp/B0HTRTVX96">https://www.amazon.com/dp/B0HTRTVX96</a></li>
+      <li><strong>Complete Series Page:</strong> <a href="https://www.amazon.com/dp/B0HTTHXN2F">https://www.amazon.com/dp/B0HTTHXN2F</a></li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>Channel Click Stats (Public Read-Only)</h2>
+    <p>Each <code>/go/&lt;channel&gt;/</code> route logs an anonymous hit via <code>abacus.jasoncameron.dev</code> before redirecting straight to Amazon (zero affiliate tags, zero ads).</p>
+    <p>Query any channel count via: <code>https://abacus.jasoncameron.dev/get/cinderport-go/&lt;channel&gt;</code></p>
+    <div class="stats-grid" id="stats"></div>
+  </div>
+
+  <script>
+    (function () {
+      var slugs = ["bsky", "rr", "yt", "fb", "narrator", "promo", "series"];
+      var container = document.getElementById("stats");
+      slugs.forEach(function (slug) {
+        var card = document.createElement("div");
+        card.className = "stat-item";
+        card.innerHTML = '<div class="stat-label">/go/' + slug + '/</div><div class="stat-val" id="stat-' + slug + '">...</div>';
+        container.appendChild(card);
+        fetch("https://abacus.jasoncameron.dev/get/cinderport-go/" + slug)
+          .then(function (r) { return r.ok ? r.json() : { value: 0 }; })
+          .then(function (d) {
+            document.getElementById("stat-" + slug).textContent = (d && typeof d.value === "number") ? d.value : 0;
+          })
+          .catch(function () {
+            document.getElementById("stat-" + slug).textContent = "0";
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
