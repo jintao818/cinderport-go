@@ -69,20 +69,28 @@
 
   <script>
     (function () {
-      var slugs = ["bsky", "rr", "yt", "fb", "narrator", "promo", "series"];
+      var channels = [
+        { slug: "bsky", key: "bsky" },
+        { slug: "rr", key: "ch-rr" },
+        { slug: "yt", key: "ch-yt" },
+        { slug: "fb", key: "ch-fb" },
+        { slug: "narrator", key: "narrator" },
+        { slug: "promo", key: "promo" },
+        { slug: "series", key: "series" }
+      ];
       var container = document.getElementById("stats");
-      slugs.forEach(function (slug) {
+      channels.forEach(function (ch) {
         var card = document.createElement("div");
         card.className = "stat-item";
-        card.innerHTML = '<div class="stat-label">/go/' + slug + '/</div><div class="stat-val" id="stat-' + slug + '">...</div>';
+        card.innerHTML = '<div class="stat-label">/go/' + ch.slug + '/</div><div class="stat-val" id="stat-' + ch.slug + '">...</div>';
         container.appendChild(card);
-        fetch("https://abacus.jasoncameron.dev/get/cinderport-go/" + slug)
+        fetch("https://abacus.jasoncameron.dev/get/cinderport-go/" + ch.key)
           .then(function (r) { return r.ok ? r.json() : { value: 0 }; })
           .then(function (d) {
-            document.getElementById("stat-" + slug).textContent = (d && typeof d.value === "number") ? d.value : 0;
+            document.getElementById("stat-" + ch.slug).textContent = (d && typeof d.value === "number") ? d.value : 0;
           })
           .catch(function () {
-            document.getElementById("stat-" + slug).textContent = "0";
+            document.getElementById("stat-" + ch.slug).textContent = "0";
           });
       });
     })();
