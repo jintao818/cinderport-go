@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Frozen Bunker — Advance Chapters on Patreon Web | Juno Blackwood</title>
+  <meta name="description" content="Read upcoming Season 2 advance chapters of The Frozen Bunker ahead of Amazon release on Patreon Web.">
+  <link rel="canonical" href="https://jintao818.github.io/cinderport-go/go/b04-patreon/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Frozen Bunker — Advance Chapters (Patreon Web)">
+  <meta property="og:description" content="Read upcoming Season 2 chapters ahead of Amazon release. Subscribe in your web browser to avoid app-store markups.">
+  <meta http-equiv="refresh" content="2;url=https://www.patreon.com/c/JunoBlackwoodAuthor">
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0a1019; color: #e8eef5; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; text-align: center; }
+    .card { max-width: 480px; background: #121c2b; border: 1px solid #263852; border-radius: 12px; padding: 26px; }
+    a { color: #67d4ff; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .muted { color: #95a7be; font-size: 0.9rem; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>The Frozen Bunker — Season 2 Advance Chapters</h2>
+    <p>Opening Juno Blackwood on Patreon Web...</p>
+    <p class="muted">Tip: subscribe in Chrome or Safari to avoid mobile app-store markups. <a id="fallback" href="https://www.patreon.com/c/JunoBlackwoodAuthor">Continue to Patreon</a>.</p>
+  </div>
+  <script>
+    (function () {
+      var targetUrl = "https://www.patreon.com/c/JunoBlackwoodAuthor";
+      var counterUrl = "https://abacus.jasoncameron.dev/hit/cinderport-go/b04-patreon";
+      var ua = (navigator.userAgent || "").toLowerCase();
+      var isBot = /bot|crawler|spider|facebookexternalhit|twitterbot|slackbot|discordbot|whatsapp|preview|headless|curl|wget|python/i.test(ua) || navigator.webdriver === true;
+      if (!isBot) {
+        try {
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(counterUrl);
+          } else {
+            fetch(counterUrl, { method: "GET", mode: "no-cors", keepalive: true }).catch(function () {});
+          }
+        } catch (e) {}
+      }
+      setTimeout(function () { window.location.replace(targetUrl); }, 250);
+    })();
+  </script>
+</body>
+</html>
